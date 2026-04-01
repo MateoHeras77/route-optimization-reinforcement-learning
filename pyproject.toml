@@ -1,0 +1,33 @@
+[project]
+name = "route-optimization-rl"
+version = "0.1.0"
+description = "Route network optimization with reinforcement learning for YYZ hub"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "gymnasium>=0.29",
+    "stable-baselines3>=2.2",
+    "plotly>=5.18",
+    "kaleido>=0.2",
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "shap>=0.44",
+    "scikit-learn>=1.4",
+    "jupyter>=1.0",
+    "nbformat>=5.9",
+    "ipykernel>=6.27",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+train = "src.pipeline:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
